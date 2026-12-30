@@ -443,6 +443,23 @@
       color: var(--text-muted);
     }
 
+    /* Kaydırma (Scroll Reveal) Animasyonu */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Projeler kartları sırayla gelsin */
+    .project-card.reveal:nth-child(2) {
+      transition-delay: 0.12s;
+    }
+
     @keyframes fadeInUp {
       from {
         opacity: 0;
@@ -574,7 +591,7 @@
   </section>
 
   <!-- Hakkımda Bölümü -->
-  <section id="about">
+  <section id="about" class="reveal">
     <div class="section-header">
       <h2>About Me</h2>
       <p>Background &amp; interests</p>
@@ -597,13 +614,13 @@
   </section>
 
   <!-- Projeler Bölümü -->
-  <section id="projects">
+  <section id="projects" class="reveal">
     <div class="section-header">
       <h2>Projects</h2>
       <p>Current &amp; upcoming work</p>
     </div>
     <div class="projects-grid">
-      <div class="project-card">
+      <div class="project-card reveal">
         <div>
           <div class="project-top">
             <span class="badge badge-live">Live</span>
@@ -616,7 +633,7 @@
         </a>
       </div>
 
-      <div class="project-card">
+      <div class="project-card reveal">
         <div>
           <div class="project-top">
             <span class="badge badge-live">Live</span>
@@ -635,6 +652,20 @@
   <footer>
     &copy; 2026 Can Arel Oral
   </footer>
+
+  <!-- Kaydırma Animasyonu Scripti -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
 
 </body>
 </html>
