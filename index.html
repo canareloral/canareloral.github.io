@@ -161,7 +161,7 @@
       color: var(--accent);
     }
 
-    /* Tema Geçiş Butonu */
+    /* Tema Geçiş Butonu (SVG İkonlu) */
     .theme-toggle {
       background: var(--tag-bg);
       border: 1px solid var(--border);
@@ -173,13 +173,30 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 0.95rem;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      transition: border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
     }
 
     .theme-toggle:hover {
       border-color: var(--accent);
+      color: var(--accent);
       transform: scale(1.05);
+    }
+
+    .theme-toggle svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .theme-toggle .icon-moon {
+      display: none;
+    }
+
+    body.light .theme-toggle .icon-sun {
+      display: none;
+    }
+
+    body.light .theme-toggle .icon-moon {
+      display: block;
     }
 
     /* Genel Bölüm Yapısı */
@@ -616,7 +633,15 @@
           <li><a href="#about" class="nav-link">About</a></li>
           <li><a href="#projects" class="nav-link">Projects</a></li>
         </ul>
-        <button id="themeToggle" class="theme-toggle" aria-label="Toggle light or dark mode" title="Toggle theme">☀️</button>
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle light or dark mode" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
       </div>
     </nav>
   </header>
@@ -747,13 +772,11 @@
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme === 'light') {
       document.body.classList.add('light');
-      themeToggle.textContent = '🌙';
     }
 
     themeToggle.addEventListener('click', () => {
       document.body.classList.toggle('light');
       const isLight = document.body.classList.contains('light');
-      themeToggle.textContent = isLight ? '🌙' : '☀️';
       localStorage.setItem('theme', isLight ? 'light' : 'dark');
     });
 
